@@ -42,9 +42,9 @@ export default function MainPage() {
         </div>
         <div className="hero-edge-shade" aria-hidden="true" />
         <div className="home-hero-content">
-          <p className="eyebrow studio-word">
-            <a className="studio-link" href="https://simplaystudio.com/"><span className="studio-sim">Sim</span>play Studio</a>
-          </p>
+          <a className="studio-logo-link" href="https://simplaystudio.com/">
+            <img className="studio-logo" src="/simplay-logo.svg" alt="Simplay Studio" width="936" height="214" />
+          </a>
           <h1 id="home-title">
             <img className="hero-logo" src="/GameLabel-clean.webp" alt="Fireworks Play" width="457" height="296" fetchpriority="high" />
           </h1>
