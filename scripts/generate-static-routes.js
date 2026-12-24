@@ -55,7 +55,7 @@ function replaceMeta(html, attribute, key, content) {
 function renderStaticContent(route) {
   if (route.path === "/") {
     return '<main class="static-route-content static-home-route" data-static-route-content><div class="static-home-content">'
-      + '<p class="static-studio-word"><a href="https://simplaystudio.com/"><span>Sim</span>play Studio</a></p>'
+      + '<a class="static-studio-link" href="https://simplaystudio.com/"><img class="static-studio-logo" src="/simplay-logo.svg" alt="Simplay Studio" width="936" height="214" /></a>'
       + '<h1><img class="static-hero-logo" src="/GameLabel-clean.webp" alt="Fireworks Play" width="457" height="296" fetchpriority="high" /></h1>'
       + '<p class="static-hero-description"><span>Fun and amazing fireworks simulator</span><span>that will blow your mind!</span></p>'
       + '<div class="static-store-space" aria-hidden="true"></div>'
