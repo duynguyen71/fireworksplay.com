@@ -136,6 +136,10 @@ body { margin: 0; background: #161616; color: #f4f4f4; color-scheme: dark; -webk
 .skip-link { position: absolute; top: -64px; left: 16px; padding: 12px 16px; background: var(--site-layer); color: var(--site-link); z-index: 9999; }
 .skip-link:focus { top: 8px; }
 .newsreader-bold600, .newsreader-bold600_fadeEffect { font-family: "IBM Plex Sans", sans-serif; font-weight: 400; color: var(--site-text); }
+/* Short screens: keep the hero links clear of the scroll button. */
+@media (min-width: 601px) and (max-height: 740px) {
+  .home-hero { padding-top: 32px; padding-bottom: 84px; }
+}
 @media (max-width: 600px) {
   .subpage-nav { padding: 24px 12px 0; }
   .home-hero { min-height: 100svh; padding: 32px 20px 84px; }
