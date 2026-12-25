@@ -1,9 +1,7 @@
 import { Box, Heading, Text, Stack, HStack, VStack, Icon, Link, Button, Spinner, Alert, AlertIcon } from "@chakra-ui/react";
-import { Link as RouterLink } from "react-router-dom";
 import { CheckCircleIcon, ExternalLinkIcon } from "@chakra-ui/icons";
 import { useState, useEffect } from "react";
 import { fetchReleases } from "../utils/databaseService";
-import authService from "../utils/authService";
 
 const isVideoLink = (text) => {
   if (typeof text !== "string") return false;
@@ -91,7 +89,6 @@ const ReleaseNote = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
-  const [user] = useState(authService.getUser());
   const itemsPerPage = 5;
   const totalPages = Math.ceil(releases.length / itemsPerPage);
 
@@ -212,15 +209,6 @@ const ReleaseNote = () => {
           <VStack align="start" spacing={2}>
             <Text fontWeight="bold">No Release Notes Found</Text>
             <Text>No release notes are available in the database yet.</Text>
-            <Button
-              as={RouterLink}
-              to="/release-note-dashboard"
-              colorScheme="blue"
-              size="sm"
-              mt={2}
-            >
-              Manage Dashboard
-            </Button>
           </VStack>
         </Alert>
       </Box>
@@ -229,21 +217,9 @@ const ReleaseNote = () => {
 
   return (
     <Box as="main" id="main-content" maxW="1056px" mx="auto" px={4} py={8}>
-      <HStack justify="space-between" mb={4}>
-        <Heading as="h1" size="xl" color="foreground">
-          Release Notes
-        </Heading>
-        {user && (
-          <Button
-            as={RouterLink}
-            to="/release-note-dashboard"
-            colorScheme="blue"
-            variant="outline"
-          >
-            Manage Dashboard
-          </Button>
-        )}
-      </HStack>
+      <Heading as="h1" size="xl" color="foreground" mb={4}>
+        Release Notes
+      </Heading>
 
       <div>
         <div key={currentPage}>
