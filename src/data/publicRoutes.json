@@ -25,6 +25,7 @@
   },
   {
     "path": "/racks/",
+    "hidden": true,
     "aliases": ["/fireworksplay/racks/"],
     "title": "Racks Catalog | Fireworks Play",
     "description": "Browse reloadable racks, tubes, and firing tools from Fireworks Play.",

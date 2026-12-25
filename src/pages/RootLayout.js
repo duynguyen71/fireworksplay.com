@@ -48,7 +48,7 @@ export default function RootLayout() {
     document.title = routeMetadata.title;
     setMetaContent("name", "title", routeMetadata.title);
     setMetaContent("name", "description", routeMetadata.description);
-    setMetaContent("name", "robots", "index, follow");
+    setMetaContent("name", "robots", routeMetadata.hidden ? "noindex" : "index, follow");
     setMetaContent("property", "og:url", canonicalUrl);
     setMetaContent("property", "og:title", routeMetadata.title);
     setMetaContent("property", "og:description", routeMetadata.description);
