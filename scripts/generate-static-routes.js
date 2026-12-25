@@ -85,7 +85,8 @@ function renderRoute(template, route) {
   let html = template.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + escapeHtml(route.title) + "</title>");
   html = replaceMeta(html, "name", "title", route.title);
   html = replaceMeta(html, "name", "description", route.description);
-  html = replaceMeta(html, "name", "robots", "index, follow");
+  // Hidden pages stay open to people who have the link, but out of search results.
+  html = replaceMeta(html, "name", "robots", route.hidden ? "noindex" : "index, follow");
   html = replaceMeta(html, "property", "og:url", canonicalUrl);
   html = replaceMeta(html, "property", "og:title", route.title);
   html = replaceMeta(html, "property", "og:description", route.description);
